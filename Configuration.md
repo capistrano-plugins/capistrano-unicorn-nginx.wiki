@@ -1,4 +1,4 @@
-This plugin works with minimal setup. However, configuration is possible.
+This wiki page contains the list of all the available plugin options. Unless you're looking to override something specific, you probably do not have to read this page - usage sections should get you covered.
 
 In order to override the default, put the option in the stage file, example:
 
