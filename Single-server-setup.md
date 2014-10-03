@@ -1,36 +1,38 @@
-This page describes how to use `capistrano-unicorn-nginx` plugin with a single 
-Add this line to `Capfile`
+This page describes how to use `capistrano-unicorn-nginx` plugin to deploy your Rails app on a single server.
+
+Presumably, your stage file `config/deploy/production.rb` contains something like this:
+
+    server '123.123.123.123', user: 'deploy', roles: %w{web app db}
+
+
+**1. update `Capfile`**
 
     require 'capistrano/unicorn_nginx'
 
-Only if you already have a domain for your app, set `nginx_server_name` in
-stage file, example `config/deploy/production.rb`:
+**2. update stage file `config/deploy/production.rb`**
+
+Only if you have a domain for your app specify it:
 
     set :nginx_server_name, 'mydomain.com'
 
-If you don't have a domain yet, you do not have to do anything
-(`nginx_server_name` will use the default value - server IP).
+If you don't have a domain, you do not have to do anything. `nginx_server_name` will use the default value - server IP.
 
-**SSL only setup**
-
-If you want to setup SSL for your page, add these options to stage file
-(i.e. `config/deploy/production.rb`):
+**3. SSL setup in stage file `config/deploy/production.rb` (optional - only if you have SSL)**
 
     # ignore this if you do not need SSL
     set :nginx_use_ssl, true
-    set :nginx_ssl_cert_local_path, "/path/to/ssl_cert.crt"
-    set :nginx_ssl_cert_key_local_path, "/path/to/ssl_cert.key"
+    set :nginx_ssl_cert_local_path, '/path/to/ssl_cert.crt'
+    set :nginx_ssl_cert_key_local_path, '/path/to/ssl_cert.key'
 
-And you're all set!
+**4. run setup task**
 
-**Setup task**
-
-Make sure the `deploy_to` path exists and has the right privileges on the
-server (i.e. `/var/www/myapp`).<br/>
-Or just install
-[capistrano-safe-deploy-to](https://github.com/capistrano-plugins/capistrano-safe-deploy-to)
-plugin and don't think about it.
-
-To setup the server for unicorn and nginx, run:
+In the terminal run:
 
     $ bundle exec cap production setup
+
+**Gotchas**
+
+- Make sure the `deploy_to` path exists and has the right privileges on the server (i.e. `/var/www/myapp`).<br/>
+  Or just install
+  [capistrano-safe-deploy-to](https://github.com/capistrano-plugins/capistrano-safe-deploy-to)
+  plugin and don't think about it.
