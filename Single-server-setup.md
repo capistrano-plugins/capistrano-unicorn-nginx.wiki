@@ -1,6 +1,6 @@
 This page describes how to use `capistrano-unicorn-nginx` plugin to deploy your Rails app on a single server.
 
-Presumably, your stage file `config/deploy/production.rb` contains something like this:
+Presumably, your stage file `config/deploy/production.rb` currently contains something like this:
 
     server '123.123.123.123', user: 'deploy', roles: %w{web app db}
 
