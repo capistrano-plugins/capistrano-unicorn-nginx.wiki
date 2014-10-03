@@ -1,4 +1,5 @@
-This wiki page contains the list of all the available plugin options. Unless you're looking to override something specific, you probably do not have to read this page - usage sections should get you covered.
+This wiki page contains the list of all the available plugin options. Unless you're looking to override something specific, you probably do not have to read this page -
+[setup and usage section](https://github.com/capistrano-plugins/capistrano-unicorn-nginx#setup-and-usage) should get you covered.
 
 In order to override the default, put the option in the stage file, example:
 
