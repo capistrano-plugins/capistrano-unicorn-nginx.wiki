@@ -9,7 +9,7 @@ Presumably, your stage file `config/deploy/production.rb` currently contains som
 
     require 'capistrano/unicorn_nginx'
 
-**2. update stage file `config/deploy/production.rb`**
+**2. specify domain name in `config/deploy/production.rb` (optional)**
 
 Only if you have a domain for your app specify it:
 
