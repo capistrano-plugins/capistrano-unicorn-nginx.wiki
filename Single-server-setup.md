@@ -32,7 +32,7 @@ In the terminal run:
 
 **Gotchas**
 
-- Make sure the `deploy_to` path exists and has the right privileges on the server (i.e. `/var/www/myapp`).<br/>
+- Make sure the `deploy_to` path (i.e. `/var/www/myapp`) exists and has the right privileges on the server.<br/>
   Or just install
   [capistrano-safe-deploy-to](https://github.com/capistrano-plugins/capistrano-safe-deploy-to)
   plugin and don't think about it.
