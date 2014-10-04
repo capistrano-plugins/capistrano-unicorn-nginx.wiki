@@ -2,7 +2,7 @@ This page describes how to use `capistrano-unicorn-nginx` plugin to deploy your 
 
 Presumably, your stage file `config/deploy/production.rb` currently looks something like this:
 
-    server '111.111.111.111', user: 'deploy', roles: %w{web}
+    server '111.111.111.111', user: 'deploy', roles: %w{web}, no_release: true
     server '112.112.112.112', user: 'deploy', roles: %w{app}
     server '113.113.113.113', user: 'deploy', roles: %w{app}
     server '114.114.114.114', user: 'deploy', roles: %w{db}
