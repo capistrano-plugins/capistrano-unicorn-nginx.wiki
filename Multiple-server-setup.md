@@ -39,6 +39,8 @@ In the terminal run:
 
     $ bundle exec cap production setup
 
+This will set up Nginx for load balancing your Unicorn app servers. For more information about load balancing using Nginx, see [Using nginx as HTTP load balancer](http://nginx.org/en/docs/http/load_balancing.html). Note that this gem currently only supports the default load balancing method (round robin). 
+
 **Gotchas**
 
 - Make sure the `deploy_to` path (i.e. `/var/www/myapp`) exists and has the right privileges on **all of the release servers**.<br/>
