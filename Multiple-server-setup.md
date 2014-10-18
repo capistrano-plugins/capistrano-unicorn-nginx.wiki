@@ -14,6 +14,10 @@ The above example setup has:
   Unicorn will automatically be set up to listen on port 8080 (`unicorn_tcp_listen_port` option).
 - one `db` server where the database runs
 
+**0. requirement: passwordless sudo for deployer user**
+
+Deployer user on the `web` and `app` servers should have passwordless sudo enabled. Setting this should be pretty straightforward (google if not sure how).
+
 **1. update `Capfile`**
 
     require 'capistrano/unicorn_nginx'
