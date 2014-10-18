@@ -4,6 +4,9 @@ Presumably, your stage file `config/deploy/production.rb` currently contains som
 
     server '123.123.123.123', user: 'deploy', roles: %w{web app db}
 
+**0. requirement: passwordless sudo for deployer user**
+
+Deployer user on the server should have passwordless sudo enabled. Setting this should be pretty straightforward (google if not sure how).
 
 **1. update `Capfile`**
 
