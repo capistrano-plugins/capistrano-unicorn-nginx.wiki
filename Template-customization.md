@@ -11,3 +11,7 @@ can customize them as you like. Capistrano tasks will use these templates instea
 You can also provide path where to generate templates:
 
     $ bundle exec rails g capistrano:unicorn_nginx:config config/templates
+
+After you have generated templates, they will be used in the `setup` task instead of the defaults that come with this plugin.
+
+To use the defaults again, just delete the generated templates.
