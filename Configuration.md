@@ -22,7 +22,7 @@ Nginx installation directory.
 - `set :nginx_use_spdy, false`<br/>
 If set to `true`, nginx will be configured to enable the SPDY protocol. This
 only works in conjunction with SSL, so `nginx_use_ssl` needs to be set to true as well.
-You need to have nginx version 1.5.10 or higher installed to use SPDY version > 3.1. 
+You need to have nginx version 1.5.10 or higher installed to use SPDY version >= 3.1. 
 In addition, SPDY on nginx requires OpenSSL version 1.0.0d or newer.
 See http://en.wikipedia.org/wiki/SPDY for general information about the SPDY protocol.
 
