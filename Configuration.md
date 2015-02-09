@@ -56,12 +56,12 @@ Local path to file with certificate key. Only makes sense if `nginx_use_ssl` is 
 This file will be copied to remote server. Example value:
 `set :nginx_ssl_cert_key_local_path, "/home/user/ssl/myssl.key"`
 
-- `set :nginx_ssl_cert_key_local_path, false`<br/>
+- `set :nginx_pass_ssl_client_cert, false`<br/>
 If true, opens an additional SSL port on 444. When connecting to this port
 nginx request a client SSL certificate for authentication. Rails receives this certificate
 as request.headers['X-Client-Cert'] or request.headers['rack.session']['X-Client-Cert'].
 Based on custom computation, a controller can decide whether to grant access.
-This option is useful for e.g. a secure API endpoint.
+This option is useful for e.g. a secure API endpoint. See [here](https://github.com/capistrano-plugins/capistrano-unicorn-nginx/wiki/Client-SSL-authentication) for more information.
 
 ### Unicorn options
 
