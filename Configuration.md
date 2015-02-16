@@ -26,6 +26,13 @@ You need to have nginx version 1.5.10 or higher installed to use SPDY version >=
 In addition, SPDY on nginx requires OpenSSL version 1.0.0d or newer.
 See http://en.wikipedia.org/wiki/SPDY for general information about the SPDY protocol.
 
+- `set :fail_timeout, 0`<br/>
+Sets the time during which the specified number of unsuccessful attempts to communicate 
+with the unicorn servers should happen to consider the server unavailable;
+and the period of time the server will be considered unavailable.
+See http://nginx.org/en/docs/http/ngx_http_upstream_module.html#fail_timeout for 
+more details.
+
 **SSL related options:**
 
 - `set :nginx_use_ssl, false`<br/>
@@ -91,3 +98,9 @@ Set to the value of `rails_env` (for compatibility with
 
 - `set :unicorn_tcp_listen_port, 8080`<br/>
 Specifies tcp port when `unicorn_use_tcp` is `true`.
+
+- `set :unicorn_logrotate_enabled, false`<br/>
+When `true` configuration files are generated for logrotate during the setup
+phase. Logrotate compresses and archive unicorn logs to ensure your servers
+don't run out of disk space too quickly. You need to install logrotate
+for your distribution first. On ubuntu, use `apt-get install logrotate`.
