@@ -100,7 +100,7 @@ Set to the value of `rails_env` (for compatibility with
 Specifies tcp port when `unicorn_use_tcp` is `true`.
 
 - `set :unicorn_logrotate_enabled, false`<br/>
-When `true` configuration files are generated for logrotate during the setup
-phase. Logrotate compresses and archive unicorn logs to ensure your servers
-don't run out of disk space too quickly. You need to install logrotate
-for your distribution first. On ubuntu, use `apt-get install logrotate`.
+When `true`, configuration files are generated for logrotate during the setup
+phase. Logrotate compresses and archive unicorn logs to ensure your log files
+don't grow too large. You need to have logrotate installed for your distribution.
+On Ubuntu, use `apt-get install logrotate`.
