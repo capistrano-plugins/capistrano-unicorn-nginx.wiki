@@ -90,6 +90,11 @@ Number of unicorn workers.
 Set to the value of `rails_env` (for compatibility with
 [capistrano-rails gem](https://github.com/capistrano/rails) or `stage` option.
 
+- `set :unicorn_env`<br/>
+Environmental variables to be passed to Unicorn/Ruby. Useful for GC tweaking, 
+etc.
+
+
 - `set :unicorn_use_tcp, -> { roles(:app).count > 1 }`
   - `true` if there are multiple `app` servers. `nginx` and `unicorn`
     communicate over tcp port.
