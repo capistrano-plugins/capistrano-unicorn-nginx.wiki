@@ -38,8 +38,10 @@ more details.
 - `set :nginx_use_ssl, false`<br/>
 If set to `true`, nginx will be configured to 443 port and port 80 will be auto
 routed to 443. Also, on `nginx:setup`, paths to ssl certificate and key will be
-configured. Certificate file and key will be uploaded to `/etc/ssl/certs/`
+configured. By default the certificate file and key will be uploaded to the `/etc/ssl/certs/`
 and `/etc/ssl/private/` directories on the server.
+
+The following options will only take effect, if `:nginx_use_ssl` is set to `true`: 
 
 - `set :nginx_upload_local_cert, true`<br/>
 If `true`, certificates will be uploaded from a local path. Otherwise, it
@@ -47,20 +49,24 @@ is expected for the certificate and key defined in the next 2 variables to be
 already on the server.
 
 - `set :nginx_ssl_cert, "#{fetch(:nginx_server_name)}.crt"`<br/>
-Remote file name of the certificate. Only makes sense if `nginx_use_ssl` is set.
+Remote file name of the certificate.
 
 - `set :nginx_ssl_cert_key, "#{fetch(:nginx_server_name)}.key"`<br/>
-Remote file name of the certificate. Only makes sense if `nginx_use_ssl` is set.
+Remote file name of the certificate.
+
+- `set :nginx_ssl_cert_path, "/etc/ssl/certs/"`<br/>
+Remote path to the certificate.
+
+- `set :nginx_ssl_cert_key_path, "/etc/ssl/private/"`<br/>
+Remote path to the certificate key.
 
 - `set :nginx_ssl_cert_local_path` # no default, required if
 `nginx_use_ssl = true` and `nginx_upload_local_cert = true`<br/>
-Local path to file with certificate. Only makes sense if `nginx_use_ssl` is
-set. This file will be copied to remote server. Example value:
+Local path to file with certificate. This file will be copied to remote server. Example value:
 `set :nginx_ssl_cert_local_path, "/home/user/ssl/myssl.cert"`
 
 - `set :nginx_ssl_cert_key_local_path` # no default<br/>
-Local path to file with certificate key. Only makes sense if `nginx_use_ssl` is set.
-This file will be copied to remote server. Example value:
+Local path to file with certificate key. This file will be copied to remote server. Example value:
 `set :nginx_ssl_cert_key_local_path, "/home/user/ssl/myssl.key"`
 
 - `set :nginx_pass_ssl_client_cert, false`<br/>
